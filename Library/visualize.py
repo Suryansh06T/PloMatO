@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-from Library import fitting, error, derivative
+from Library import fitting, error, derivative, writeback
 import numpy as np
 import logging
 
@@ -7,7 +7,7 @@ logging.basicConfig(level=logging.INFO)
 ipl_factor = 20
 
 
-def vline(x0s:list, label="Extrema", color=(.7, .1, .1, .5)):
+def vline(x0s:list, label="", color=(.7, .1, .1, .5)):
     ymin, ymax = plt.ylim()
     xmin, xmax = plt.xlim()
     yoffset = 0.01 * (ymax - ymin)

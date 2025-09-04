@@ -32,15 +32,21 @@ if mode == 'spreadsheet': dt = SimpleNamespace(**parse.ods(data_fpath))
 elif mode == 'obsidian': dt = SimpleNamespace(**parse.md(data_fpath))
 
 # Plot
-if dt.scale: plt.yscale('symlog', base=np.e, linthresh=1)  # linear from -1 to +1 else logarithmic from both sides
+dt.linewidth = 1.1
+if dt.scale and dt.scale.lower() == 'log': plt.yscale('symlog', base=np.e, linthresh=1)  # linear from -1 to +1 else logarithmic from both sides
 if dt.plot_Y1: plt.errorbar(dt.X, dt.Y1, dt.y1e, dt.xlc, label=dt.Y1_comment, linewidth=dt.linewidth, ecolor=color.black, marker='o')
 if dt.plot_Y2: plt.errorbar(dt.X, dt.Y2, dt.y2e, dt.xlc, label=dt.Y2_comment, linewidth=dt.linewidth, ecolor=color.black, marker='s')
-if dt.extrema: 
-    if dt.plot_Y1: visualize.extrema(dt.X, dt.Y1, label=dt.Y1_comment, color=color.a60black)
-    if dt.plot_Y2: visualize.extrema(dt.X, dt.Y2, label=dt.Y2_comment, color=color.a60red)
-if dt.curve:
-    if dt.plot_Y1: visualize.curvefit(dt.X, dt.Y1, dt.curve, dt.guess, dt.Y1_comment)    
-    if dt.plot_Y2: visualize.curvefit(dt.X, dt.Y2, dt.curve, dt.guess, dt.Y2_comment)
+if dt.extrema:
+    if dt.extrema.lower() == 'yes': 
+        if dt.plot_Y1: visualize.extrema(dt.X, dt.Y1, label=dt.Y1_comment, color=color.a60black)
+        if dt.plot_Y2: visualize.extrema(dt.X, dt.Y2, label=dt.Y2_comment, color=color.a60red)
+    else:
+        lst = eval('['+dt.extrema+']')
+        if dt.plot_Y1: visualize.vline(lst[0], label="Extrema of " + dt.Y1_comment)
+        if dt.plot_Y2: visualize.vline(lst[1], label="Extrema of " + dt.Y2_comment)
+# if dt.curve:
+#     if dt.plot_Y1: visualize.curvefit(dt.X, dt.Y1, dt.curve, dt.guess, dt.Y1_comment)    
+#     if dt.plot_Y2: visualize.curvefit(dt.X, dt.Y2, dt.curve, dt.guess, dt.Y2_comment)
 
         
 
