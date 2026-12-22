@@ -1,0 +1,9 @@
+matplotlib
+numpy
+pandas
+scipy
+odfpy
+markdown
+lxml
+beautifulsoup4
+html5lib
