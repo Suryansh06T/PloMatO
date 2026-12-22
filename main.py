@@ -6,6 +6,7 @@ from pathlib import Path
 from sys import platform, argv
 import numpy as np
 import logging
+import os
 
 
 
@@ -22,7 +23,7 @@ mode = "spreadsheet"
 ## If run from Obsidian ('obsidian' is passed as argument)
 if len(argv) > 1 and argv[1] == 'obsidian': 
     mode = 'obsidian'
-    data_fpath = Path(r"/home/tomato/Runestone/Grimoire/08 - Utility/plomato.md")
+    data_fpath = Path(os.environ.get("PLOMATO_MD_PATH", str(Path.home() / "Obsidian" / "plomato.md")))
 
 
 ## Fetch data
