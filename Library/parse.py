@@ -112,5 +112,13 @@ def md(fpath):
 
 
 if __name__ == "__main__":
-    fpath = r"/home/tomato/Runestone/Grimoire/08 - Utility/plomato.md"
+    import os
+    import sys
+    from pathlib import Path
+
+    fpath = (
+        sys.argv[1]
+        if len(sys.argv) > 1
+        else os.environ.get("PLOMATO_MD_PATH", str(Path.home() / "Obsidian" / "plomato.md"))
+    )
     md(fpath)
